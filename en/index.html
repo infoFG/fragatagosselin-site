@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FRAGATA GOSSELIN – STRATEGY | ECONOMICS | GOVERNANCE | INNOVATION</title>
+    <link rel="icon" href="../images/favicon-drive.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700&family=Manrope:wght@200;300;400;500;600;700&family=Abhaya+Libre:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/bebas-neue" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        /* ===== BRAND COLORS ===== */
+        :root {
+            --marine: #23364A;
+            --ocean: #42556F;
+            --sable: #D19469;
+            --ivoire: #F4F1F0;
+            --bg-dark: #0a0a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #9999bb;
+        }
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--sable); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #e0a878; }
+
+        /* ===== CONTAINER ===== */
+        .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10,10,26,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(66,85,111,0.2);
+            padding: 0 24px;
+        }
+        nav .nav-inner {
+            max-width: 960px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px;
+        }
+        nav .logo img { height: 32px; width: auto; }
+        nav .nav-links { list-style: none; }
+        nav .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--text-muted);
+            text-decoration: none !important;
+            transition: color 0.2s;
+        }
+        nav .nav-links a:hover { color: var(--sable); text-decoration: none !important; }
+
+        /* Hamburger button */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            cursor: pointer;
+            padding: 6px;
+            gap: 5px;
+            transition: border-color 0.2s;
+        }
+        .hamburger:hover { border-color: var(--sable); }
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--text-muted);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            margin-top: 0;
+            padding: 120px 24px 80px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.35) saturate(0.7);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, rgba(10,10,26,0.5) 0%, rgba(10,10,26,0.85) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 680px; }
+        .hero-content .tagline {
+            font-size: 18px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            color: var(--sable); margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+        .hero-content h1 {
+            font-size: clamp(28px, 5vw, 48px); font-weight: 300;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--ivoire); line-height: 1.3; margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .hero-content p {
+            font-size: clamp(15px, 2vw, 18px);
+            color: #b0b0c8; line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .hero-brand {
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            font-size: clamp(64px, 10vw, 112px);
+            font-weight: 700;
+            color: var(--ivoire);
+            line-height: 1.1;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--sable);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .hero-content .cta {
+            display: inline-block; margin-top: 32px;
+            background: var(--sable);
+            color: #1a1a1a; font-size: 14px; font-weight: 700;
+            padding: 14px 36px; border-radius: 50px;
+            letter-spacing: 0.5px; border: none;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .hero-content .cta:hover {
+            background: #e0a878;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(209,148,105,0.3);
+            text-decoration: none;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section { padding: 80px 0; }
+        section.alt { background: rgba(255,255,255,0.02); }
+        .section-label {
+            font-size: 20px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            color: var(--sable); margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+        .section-title {
+            font-size: clamp(28px, 3.5vw, 36px); font-weight: 400;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            color: var(--ivoire); margin-bottom: 16px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            font-size: 15px; color: var(--text-muted); line-height: 1.8;
+            margin-bottom: 48px; max-width: 600px;
+        }
+
+        /* ===== MISSION ===== */
+        #mission .mission-text p {
+            font-size: clamp(15px, 2vw, 17px);
+            color: var(--ivoire); line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: rgba(66,85,111,0.06);
+            border: 1px solid rgba(66,85,111,0.2);
+            border-radius: 14px;
+            padding: 32px 28px;
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            background: rgba(66,85,111,0.12);
+            border-color: rgba(209,148,105,0.3);
+            transform: translateY(-3px);
+        }
+
+        .service-card h3 {
+            font-size: 20px; font-weight: 500;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            color: var(--ivoire);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .service-card p {
+            font-size: 14px; color: var(--text-muted); line-height: 1.7;
+        }
+
+        /* ===== APPROACH ===== */
+        .approach-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .approach-step {
+            text-align: center;
+            padding: 28px 16px;
+            border-radius: 14px;
+            background: rgba(66,85,111,0.06);
+            border: 1px solid rgba(66,85,111,0.2);
+        }
+        .approach-step .num {
+            width: 44px; height: 44px; line-height: 44px;
+            border-radius: 50%;
+            background: var(--sable);
+            color: #1a1a1a;
+            font-size: 16px; font-weight: 700;
+            margin: 0 auto 16px;
+        }
+        .approach-step h4 {
+            font-size: 18px; font-weight: 500;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            color: var(--ivoire);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .approach-step p {
+            font-size: 13px; color: var(--text-muted); line-height: 1.6;
+        }
+
+        /* ===== CLIENT LOGOS ===== */
+        .client-grid {
+            display: flex; flex-wrap: wrap; gap: 20px;
+            justify-content: center; align-items: center;
+        }
+        .client-item {
+            display: inline-block;
+            background: rgba(66,85,111,0.06);
+            border: 1px solid rgba(209,148,105,0.3);
+            border-radius: 10px;
+            padding: 16px 24px;
+            font-size: 13px; font-weight: 500;
+            color: var(--text-muted);
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .client-item:hover {
+            color: var(--sable);
+            border-color: var(--text-muted);
+            background: rgba(66,85,111,0.12);
+            transform: translateY(-3px);
+        }
+
+        /* ===== TEAM CARDS ===== */
+        .team-card {
+            display: block;
+            text-decoration: none;
+        }
+        .team-card:hover {
+            border-color: rgba(209,148,105,0.3) !important;
+            transform: translateY(-3px);
+        }
+
+        /* ===== BLOG CARDS ===== */
+        .blog-card {
+            text-decoration: none;
+        }
+        .blog-card .blog-date { color: var(--ocean); }
+        .blog-card h3 { color: var(--ivoire); }
+        .blog-card p { color: var(--text-muted); }
+        .blog-card .blog-tag {
+            display: inline-block;
+            font-size: 9px; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--sable);
+            border: 1px solid var(--sable);
+            border-radius: 4px;
+            padding: 1px 6px;
+            margin-top: 6px;
+            align-self: center;
+        }
+        .blog-card:hover {
+            border-color: rgba(209,148,105,0.3) !important;
+            transform: translateY(-3px);
+        }
+        .blog-card:hover p {
+            color: var(--sable);
+        }
+        .blog-card:hover .blog-tag {
+            color: var(--text-muted);
+            border-color: var(--text-muted);
+        }
+
+        /* ===== COLLABORATOR CARDS ===== */
+        .collab-card {
+            display: block;
+            text-decoration: none;
+            border: 1px solid rgba(209,148,105,0.3) !important;
+        }
+        .collab-card:hover {
+            border-color: rgba(153,153,187,0.45) !important;
+            transform: translateY(-3px);
+        }
+
+        /* ===== MISSION ===== */
+        section#mission {
+            position: relative;
+        }
+        section#mission::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('../images/logo-icone-marine.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: min(60vw, 400px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+        section#mission > * {
+            position: relative;
+            z-index: 1;
+        }
+    /* ===== CONTACT ===== */
+        .contact-box {
+            background: rgba(66,85,111,0.06);
+            border: 1px solid rgba(66,85,111,0.2);
+            border-radius: 14px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px; margin: 0 auto;
+        }
+        .contact-box p {
+            font-size: 14px; color: var(--text-muted); line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .contact-box .btn-linkedin {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--ocean); color: var(--ivoire);
+            font-size: 14px; font-weight: 600;
+            padding: 12px 28px; border-radius: 50px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+        }
+        .contact-box .btn-linkedin:hover { background: var(--marine); text-decoration: none; }
+        .contact-box .email-link {
+            display: block; margin-top: 16px;
+            font-size: 15px; color: var(--sable);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid rgba(66,85,111,0.3);
+            padding: 32px 0;
+            text-align: center;
+        }
+        footer p {
+            font-size: 12px; color: var(--ivoire);
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        nav .nav-links {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: flex-end;
+            background: rgba(10,10,26,0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(66,85,111,0.2);
+            padding: 12px 24px 20px;
+            gap: 4px;
+            transform: translateY(-120%);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            pointer-events: none;
+        }
+        nav .nav-links.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+        nav .nav-links a {
+            display: block;
+            font-size: 15px;
+            padding: 10px 0;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        nav .nav-links li:last-child a { border-bottom: none; }
+        @media (max-width: 768px) {
+            .approach-steps { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+        }
+        @media (max-width: 640px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr !important; max-width: 100% !important; }
+            .blog-grid { grid-template-columns: 1fr !important; max-width: 100% !important; }
+            section { padding: 60px 0; }
+            .hero-content .tagline { font-size: 16px; }
+            .hero { min-height: 90vh; padding: 100px 20px 60px; }
+            .contact-box { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <img src="../images/logo-new.webp" alt="Fragata Gosselin" />
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#top">Home</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#approche">Approach</a></li>
+                <li><a href="#equipe">Team</a></li>
+                <li><a href="#clients">Clients</a></li>
+                <li><a href="../articles/">Articles</a></li>
+                <li><a href="../veille/">Strategic Watch</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="../" lang="fr" hreflang="fr">Français</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+        <div class="hero-bg">
+            <img src="../images/building-exterior.webp" alt="" />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="tagline">Strategy &middot; Economics &middot; Governance &middot; Innovation</div>
+            <div class="hero-brand">FRAGATA GOSSELIN</div>
+            <div class="hero-subtitle">Strategy and economics consulting firm</div>
+            <h1>Making the right decisions<br/>is our business</h1>
+            <p>
+                We equip executive teams and boards of directors<br/>
+                with complementary business intelligence, clear diagnostics,<br/>
+                and informed recommendations.
+            </p>
+            <a href="#contact" class="cta">Let's discuss your mandate</a>
+        </div>
+    </section>
+
+    <!-- ===== MISSION ===== -->
+    <section id="mission">
+        <div class="container">
+            <div class="section-label">Our Mission</div>
+            <div class="mission-text">
+                <p>
+                    Our mission is to instill the ambition, focus, and alignment needed to<br/>
+                    achieve your vision.
+                </p>
+                <p>
+                    A proud growth partner, Fragata Gosselin provides analytical tools and<br/>
+                    relevant insights tied to the challenges of every organization with which<br/>
+                    we work.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="alt">
+        <div class="container">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">Integrated expertise in the service<br/>of your strategic challenges</h2>
+            <p class="section-desc">
+                We offer tailored support across four main pillars, combining<br/>
+                analytical rigor, strategic vision, and deep knowledge of the organizations<br/>
+                and environments in which we operate.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Strategy</h3>
+                    <p>
+                        <span style="color: var(--sable);">Building the future and rallying teams around a clear vision</span><br/><br/>
+                        To set the course and move forward with confidence, strategic planning begins with one or more organizational diagnostics, a roadmap, and support for execution.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <h3>Economics &amp; Business Intelligence</h3>
+                    <p>
+                        <span style="color: var(--sable);">Quantitative rigor in the service of informed decisions.</span><br/><br/>
+                        To support your mission and your decisions, we conduct market studies, economic analyses, impact studies, and sectoral strategic monitoring (benchmarking).
+                    </p>
+                </div>
+                <div class="service-card">
+                    <h3>Governance</h3>
+                    <p>
+                        <span style="color: var(--sable);">Aligning vision with implementation.</span><br/><br/>
+                        We support boards of directors and executive teams in optimizing decision-making structures and governance processes.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <h3>Innovation &amp; Foresight</h3>
+                    <p>
+                        <span style="color: var(--sable);">Anticipating to make better decisions.</span><br/><br/>
+                        We analyze emerging trends and sectoral disruptions to guide your organizational transformation.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== APPROACH ===== -->
+    <section id="approche">
+        <div class="container">
+            <div class="section-label">Our Approach</div>
+            <h2 class="section-title">Rigor, independence, and impact</h2>
+            <p class="section-desc">
+                Our method combines in-depth analysis, independent judgment, and
+                actionable recommendations — from information gathering through to implementation.
+            </p>
+
+            <div class="approach-steps">
+                <div class="approach-step">
+                    <div class="num">1</div>
+                    <h4>Diagnosis</h4>
+                    <p>In-depth understanding of the organization's challenges, context, and objectives.</p>
+                </div>
+                <div class="approach-step">
+                    <div class="num">2</div>
+                    <h4>Analysis</h4>
+                    <p>Data collection, research, benchmarking, and mobilization of our business intelligence.</p>
+                </div>
+                <div class="approach-step">
+                    <div class="num">3</div>
+                    <h4>Recommendations</h4>
+                    <p>Clear syntheses, strategic options, and concrete, prioritized recommendations.</p>
+                </div>
+                <div class="approach-step">
+                    <div class="num">4</div>
+                    <h4>Support</h4>
+                    <p>Execution support, indicator tracking, and continuous adjustments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLIENTS ===== -->
+    <section id="clients" class="alt">
+        <div class="container">
+            <div class="section-label">They Trust Us</div>
+            <h2 class="section-title">Diversified experience<br/>across all sectors</h2>
+            <p class="section-desc">
+                We support public, parapublic, and private organizations
+                in strategic mandates across Quebec and Canada.
+            </p>
+            <div class="client-grid">
+                <a class="client-item" href="https://www.delagglo.ca" target="_blank" rel="noopener">Longueuil Economic Development</a>
+                <a class="client-item" href="https://www.osm.ca" target="_blank" rel="noopener">Montreal Symphony Orchestra</a>
+                <a class="client-item" href="https://montreal.ca" target="_blank" rel="noopener">City of Montreal</a>
+                <a class="client-item" href="https://www.germainhotels.com" target="_blank" rel="noopener">Hôtels Le Germain</a>
+                <a class="client-item" href="https://connexionlaurentides.com" target="_blank" rel="noopener">Connexion Laurentides</a>
+                <a class="client-item" href="https://mutek.org" target="_blank" rel="noopener">MUTEK</a>
+                <a class="client-item" href="https://elektramontreal.ca" target="_blank" rel="noopener">ELEKTRA</a>
+                <a class="client-item" href="https://www.suoniperilpopolo.org" target="_blank" rel="noopener">Suoni Per Il Popolo</a>
+                <a class="client-item" href="https://cmm.quebec" target="_blank" rel="noopener">Montreal Metropolitan Community</a>
+                <a class="client-item" href="https://www.bnc.ca" target="_blank" rel="noopener">National Bank</a>
+                <a class="client-item" href="https://lunerouge.com" target="_blank" rel="noopener">Lune Rouge</a>
+                <a class="client-item" href="https://www.mtl.org" target="_blank" rel="noopener">Tourisme Montréal</a>
+                <a class="client-item" href="https://www.ubisoft.com" target="_blank" rel="noopener">Ubisoft</a>
+                <a class="client-item" href="https://www.eidosmontreal.com" target="_blank" rel="noopener">Eidos</a>
+                <a class="client-item" href="https://group.bnpparibas" target="_blank" rel="noopener">BNP Paribas</a>
+                <a class="client-item" href="https://ici.radio-canada.ca" target="_blank" rel="noopener">CBC / Radio-Canada</a>
+                <a class="client-item" href="https://xnquebec.ca" target="_blank" rel="noopener">Xn Québec</a>
+                <a class="client-item" href="https://www.pmemtl.com" target="_blank" rel="noopener">PME MTL</a>
+                <a class="client-item" href="https://www.drummondville.ca" target="_blank" rel="noopener">City of Drummondville</a>
+                <a class="client-item" href="https://www.hydroquebec.com" target="_blank" rel="noopener">Hydro-Québec</a>
+                <a class="client-item" href="https://www.mrcrdn.qc.ca" target="_blank" rel="noopener">Rivière-du-Nord RCM</a>
+                <a class="client-item" href="https://www.cjemanic.com" target="_blank" rel="noopener">CJEM</a>
+                <a class="client-item" href="https://www.idu.quebec" target="_blank" rel="noopener">IDU</a>
+                <a class="client-item" href="https://pepiniereabbotsford.com" target="_blank" rel="noopener">Pépinière Abbotsford</a>
+                <a class="client-item" href="https://www.bctq.ca" target="_blank" rel="noopener">BCTQ</a>
+                <a class="client-item" href="https://ahgm.org" target="_blank" rel="noopener">AHGM</a>
+                <a class="client-item" href="https://laurentidesmagnetiques.ca" target="_blank" rel="noopener">CPERL</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section id="equipe" class="alt">
+        <div class="container">
+            <div class="section-label">Our Team</div>
+            <h2 class="section-title">The people behind Fragata Gosselin</h2>
+            <p class="section-desc">
+                A team passionate about strategy, analysis, and guiding
+                organizations toward excellence.
+            </p>
+
+            <div class="team-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 720px; margin: 0 auto;">
+                <a class="team-card" href="https://www.linkedin.com/in/monsieurgustave/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/francis-gosselin.webp" alt="Francis Gosselin" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #9999bb;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Francis Gosselin</h3>
+                    <p style="font-size: 13px; color: #9999bb; font-weight: 500; margin-bottom: 0;">Partner &amp; Head of Strategy</p>
+                </a>
+                <a class="team-card" href="https://www.linkedin.com/in/yuani/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/yuani-fragata.webp" alt="Yuani Fragata" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #9999bb;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Yuani Fragata</h3>
+                    <p style="font-size: 13px; color: #9999bb; font-weight: 500; margin-bottom: 0;">Partner &amp; Head of Operations</p>
+                </a>
+                <a class="team-card" href="https://www.linkedin.com/in/anais-vignaux/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/anais-vignaux.webp" alt="Anaïs Vignaux" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #9999bb;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Anaïs Vignaux</h3>
+                    <p style="font-size: 13px; color: #9999bb; font-weight: 500; margin-bottom: 0;">Analyst</p>
+                </a>
+            </div>
+
+            <!-- ===== COLLABORATORS ===== -->
+            <br><br><h2 class="section-title">COLLABORATORS</h2>
+            <p class="section-desc" style="color: #D19469;">
+                Our partners are as passionate as we are and help us deliver the best possible results.
+            </p>
+
+            <div class="collab-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 600px; margin: 0 auto;">
+                <a class="collab-card" href="https://www.groupesage.com/fr/notre-equipe/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/daniel-lacombe.webp" alt="Daniel Lacombe" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Daniel Lacombe</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Senior Consultant</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">Groupe Sage</p>
+                </a>
+                <a class="collab-card" href="https://professeurs.uqam.ca/professeur/arseneault.paul/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/paul-arsenault.webp" alt="Paul Arsenault" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Paul Arsenault</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Tourism Specialist Consultant</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">UQAM</p>
+                </a>
+                <a class="collab-card" href="https://www.pragmatastrategies.com" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/gabriele-guay.webp" alt="Gabrièle Guay" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Gabrièle Guay</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Consultant</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">Pragmata Stratégies</p>
+                </a>
+                <a class="collab-card" href="https://www.linkedin.com/in/payam-eslami/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/payam-eslami.webp" alt="Payam Eslami" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Payam Eslami</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Consultant</p>
+                </a>
+                <a class="collab-card" href="https://www.guylaineprovencher.ca" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/guylaine-provencher.webp?v=2" alt="Guylaine Provencher" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Guylaine Provencher</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Designer</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">guylaineprovencher.ca</p>
+                </a>
+                <a class="collab-card" href="https://www.michelenicole.info" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/michele-provencher.webp" alt="Michèle Provencher" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Michèle Provencher</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Writer &amp; Communications Specialist</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">michelenicole.info</p>
+                </a>
+                <a class="collab-card" href="https://www.linkedin.com/in/camille-francoeur-marquis/" target="_blank" rel="noopener" style="background: rgba(66,85,111,0.06); border-radius: 14px; padding: 28px 16px; text-align: center; transition: all 0.3s;">
+                    <img src="../images/camille-francoeur-marquis.webp?v=2" alt="Camille Francoeur-Marquis" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 2px solid #D19469;" />
+                    <h3 style="font-size: 20px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; color: var(--ivoire); margin-bottom: 4px; letter-spacing: 1px;">Camille Francoeur-Marquis</h3>
+                    <p style="font-size: 13px; color: var(--sable); font-weight: 500; margin-bottom: 4px;">Organizational Development Consultant</p>
+                    <p style="font-size: 12px; color: var(--ocean); margin-bottom: 0;">LinkedIn</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG (CARDS) ===== -->
+    <section id="articles">
+        <div class="container">
+            <div class="section-label">Our articles</div>
+            <h2 class="section-title">Insights &amp; Analysis</h2>
+            <p class="section-desc">The three most recent posts from our firm.</p>
+
+            <div class="blog-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 720px; margin: 0 auto;">
+                <a href="../articles/quand-les-contraintes-deviennent-votre-meilleur-avantage-competitif.html" class="blog-card" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 20px; text-align: center; transition: all 0.3s; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="blog-date" style="font-size: 12px; margin-bottom: 8px;">May 8, 2026</div>
+                    <h3 style="font-size: 18px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; margin-bottom: 8px; letter-spacing: 1px;">Constraints &amp; competitive advantage</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom: 4px;">What LEGO's renaissance teaches us about the power of limits</p>
+                    <span class="blog-tag">Strategy</span>
+                </a>
+                <a href="../articles/comment-gerer-limprevisibilite-dans-une-entreprise.html" class="blog-card" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 20px; text-align: center; transition: all 0.3s; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="blog-date" style="font-size: 12px; margin-bottom: 8px;">February 25, 2026</div>
+                    <h3 style="font-size: 18px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; margin-bottom: 8px; letter-spacing: 1px;">Managing unpredictability</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom: 4px;">What Toyota teaches us about corporate resilience</p>
+                    <span class="blog-tag">Strategy</span>
+                </a>
+                <a href="../articles/la-neige-nuisance-ou-alliee.html" class="blog-card" style="background: rgba(66,85,111,0.06); border: 1px solid rgba(66,85,111,0.2); border-radius: 14px; padding: 28px 20px; text-align: center; transition: all 0.3s; display: flex; flex-direction: column; justify-content: center;">
+                    <div class="blog-date" style="font-size: 12px; margin-bottom: 8px;">January 7, 2026</div>
+                    <h3 style="font-size: 18px; font-weight: 500; font-family: 'Bebas Neue','Manrope',sans-serif; margin-bottom: 8px; letter-spacing: 1px;">Snow: nuisance or ally?</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom: 4px;">When constraints become a lever for sustainable innovation</p>
+                    <span class="blog-tag">Sustainable development</span>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: 32px;">
+                <a href="../articles/" class="cta" style="display: inline-block; background: var(--sable); color: #1a1a1a; font-size: 14px; font-weight: 700; padding: 12px 32px; border-radius: 50px; letter-spacing: 0.5px; text-decoration: none; transition: all 0.3s;">View all articles →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-label">Contact</div>
+            <h2 class="section-title">Let's talk about your project</h2>
+            <div class="contact-box">
+                <p>
+                    Do you have a mandate in mind, an issue to explore, or simply
+                    the wish to discuss your strategic challenges? We're here to listen.
+                </p>
+                <a class="btn-linkedin" href="https://www.linkedin.com/company/fragatagosselin/" target="_blank" rel="noreferrer noopener">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    Follow us on LinkedIn
+                </a>
+                <a class="email-link" href="mailto:info@fragatagosselin.com">info@fragatagosselin.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <a href="#top">
+                <img src="../images/logo-new.webp" alt="Fragata Gosselin"
+                     style="display: block; margin: 0 auto 24px; width: 100%; max-width: 400px; height: auto; opacity: 1.0;" />
+            </a>
+            <p>&copy; 2026 Fragata Gosselin &mdash; Strategy &middot; Economics &middot; Governance &middot; Innovation</p>
+        </div>
+    </footer>
+
+<script>
+    (function() {
+        var hamburger = document.getElementById('hamburger');
+        var navLinks = document.getElementById('navLinks');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        navLinks.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('nav')) {
+                closeMenu();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
