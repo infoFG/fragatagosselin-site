@@ -61,6 +61,21 @@
         }
         nav .nav-links a:hover { color: var(--sable); text-decoration: none !important; }
 
+        /* ===== LANGUAGE SWITCH ===== */
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .lang-switch {
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Bebas Neue', 'Manrope', sans-serif;
+            font-size: 16px; letter-spacing: 2px; line-height: 1;
+        }
+        .lang-switch a {
+            color: var(--ocean); text-decoration: none; font-weight: 600;
+            transition: color 0.2s;
+        }
+        .lang-switch a:hover { color: var(--sable); }
+        .lang-switch a.active { color: var(--sable); }
+        .lang-switch .sep { color: var(--text-muted); font-weight: 400; }
+
         /* Hamburger button */
         .hamburger {
             display: flex;
@@ -459,11 +474,18 @@
             <a href="#" class="logo">
                 <img src="images/logo-new.webp" alt="Fragata Gosselin" />
             </a>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <a href="#" class="active" aria-current="page">FR</a>
+                    <span class="sep">/</span>
+                    <a href="en/" lang="en" hreflang="en">EN</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#top">Accueil</a></li>
                 <li><a href="#mission">Mission</a></li>
@@ -474,7 +496,6 @@
                 <li><a href="articles/">Articles</a></li>
                 <li><a href="veille/">Veille stratégique</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="en/" lang="en" hreflang="en">English</a></li>
             </ul>
         </div>
     </nav>
